@@ -6,6 +6,7 @@ Authors: Iván Renison, Bhavik Mehta
 module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Cayley
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 
 /-!
@@ -56,6 +57,13 @@ instance [DecidableEq G] [DecidablePred (· ∈ s)] : DecidableRel (circulantGra
 
 theorem circulantGraph_adj_translate {s : Set G} {u v d : G} :
     (circulantGraph s).Adj (u + d) (v + d) ↔ (circulantGraph s).Adj u v := by simp
+
+/-- In a commutative group, the Cayley graph and the circulant graph with the same generators
+agree. -/
+theorem addCayley_eq_circulantGraph {G : Type*} [AddCommGroup G] (s : Set G) :
+    addCayley s = circulantGraph s := by
+  ext u v
+  simp [addCayley_adj, neg_add_eq_sub, or_comm]
 
 theorem cycleGraph_eq_circulantGraph (n : ℕ) : cycleGraph (n + 1) = circulantGraph {1} := by
   cases n
