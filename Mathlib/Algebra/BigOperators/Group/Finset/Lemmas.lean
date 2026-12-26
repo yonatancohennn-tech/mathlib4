@@ -66,4 +66,13 @@ lemma isSquare_prod {s : Finset ι} (f : ι → M) (h : ∀ c ∈ s, IsSquare (f
   rw [← @sq]
   exact ((isSquare_iff_exists_sq _).mp (h _ i.property)).choose_spec
 
+theorem _root_.Multiset.isSquare_prod {M : Type*} [CommMonoid M] {m : Multiset M}
+    (h : ∀ a ∈ m, IsSquare a) : IsSquare m.prod := by
+  classical
+  induction m using Multiset.induction_on with
+  | empty => simp_all
+  | cons a m ih =>
+    simp_all [Multiset.prod_cons, IsSquare.mul]
+    <;> aesop
+
 end Finset
