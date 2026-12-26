@@ -183,3 +183,13 @@ theorem HasDerivWithinAt.finCons {φ' : F' 0} {φs' : Π i, F' (Fin.succ i)}
 -- TODO: write the `Fin.cons` versions of `derivWithin_pi` and `deriv_pi`
 
 end PiFin
+
+theorem deriv_finCons {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ} {F' : Fin n.succ → Type*}
+    [∀ i, NormedAddCommGroup (F' i)] [∀ i, NormedSpace 𝕜 (F' i)] {φ : 𝕜 → F' 0}
+    {φs : 𝕜 → ∀ i, F' (Fin.succ i)} {x : 𝕜} (h : DifferentiableAt 𝕜 φ x)
+    (hs : DifferentiableAt 𝕜 φs x) :
+    deriv (fun x => (Fin.cons (φ x) (φs x) : ∀ i, F' i)) x = Fin.cons (deriv φ x) (deriv φs x) := by
+  apply HasDerivAt.deriv
+  apply HasDerivAt.finCons
+  · exact h.hasDerivAt
+  · exact hs.hasDerivAt
