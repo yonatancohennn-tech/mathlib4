@@ -275,4 +275,8 @@ theorem bell_eq_sum_partition (n : ℕ) : n.bell = ∑ p : n.Partition, p.parts.
     rw [bell_eq_sum_erase p]
     exact p.parts.toFinset.sum_coe_sort (fun a ↦ choose n (a - 1) * (p.parts.erase a).bell)
 
+theorem _root_.Multiset.bell_singleton (n : ℕ) : Multiset.bell {n} = 1 := by
+  unfold bell
+  simp_all
+
 end Nat
