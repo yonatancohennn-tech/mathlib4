@@ -459,3 +459,7 @@ lemma Fin.addRothNumber_le_rothNumberNat {n : ℕ} (k : Fin (n + 1)) :
   exact fun x hx ↦ ⟨x, hx, by simp⟩
 
 end rothNumberNat
+
+theorem rothNumberNat_succ_le (n : ℕ) : rothNumberNat (n + 1) ≤ rothNumberNat n + 1 := by
+  apply rothNumberNat_add_le
+  all_goals simp_all
