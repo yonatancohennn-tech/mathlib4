@@ -183,3 +183,24 @@ theorem HasDerivWithinAt.finCons {φ' : F' 0} {φs' : Π i, F' (Fin.succ i)}
 -- TODO: write the `Fin.cons` versions of `derivWithin_pi` and `deriv_pi`
 
 end PiFin
+
+theorem derivWithin_finCons {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ}
+    {F' : Fin n.succ → Type*}
+    [∀ i, NormedAddCommGroup (F' i)] [∀ i, NormedSpace 𝕜 (F' i)] {φ : 𝕜 → F' 0}
+    {φs : 𝕜 → ∀ i, F' (Fin.succ i)} {s : Set 𝕜} {x : 𝕜} (hsx : UniqueDiffWithinAt 𝕜 s x)
+    (h : DifferentiableWithinAt 𝕜 φ s x) (hs : DifferentiableWithinAt 𝕜 φs s x) :
+    derivWithin (fun x => (Fin.cons (φ x) (φs x) : ∀ i, F' i)) s x =
+      Fin.cons (derivWithin φ s x) (derivWithin φs s x) := by
+  have h₁ : HasDerivWithinAt (fun x => Fin.cons (φ x) (φs x)) (Fin.cons (derivWithin φ s x)
+    (derivWithin φs s x)) s x := by
+    have h₂ : HasDerivWithinAt φ (derivWithin φ s x) s x := h.hasDerivWithinAt
+    have h₃ : HasDerivWithinAt φs (derivWithin φs s x) s x := hs.hasDerivWithinAt
+    have h₄ : HasDerivWithinAt (fun x => Fin.cons (φ x) (φs x)) (Fin.cons (derivWithin φ s x)
+      (derivWithin φs s x)) s x := by
+      simp_all [HasDerivAtFilter.prodMk, derivWithin_pi, hasStrictDerivAt_finCons,
+        hasStrictDerivAt_finCons', HasStrictDerivAt.finCons, hasDerivAtFilter_finCons,
+        hasDerivAtFilter_finCons', HasDerivAtFilter.finCons, hasDerivAt_finCons,
+        hasDerivAt_finCons', HasDerivAt.finCons, hasDerivWithinAt_finCons,
+        hasDerivWithinAt_finCons', HasDerivWithinAt.finCons]
+    exact h₄
+  exact HasDerivWithinAt.derivWithin h₁ hsx
