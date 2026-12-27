@@ -150,4 +150,9 @@ theorem count_mono_left {n : ℕ} (hpq : ∀ k < n, p k → q k) : count p n ≤
 
 end Count
 
+theorem _root_.Nat.count_add_count_not (p : ℕ → Prop) [DecidablePred p] (n : ℕ) :
+    count p n + count (fun k ↦ ¬p k) n = n := by
+  induction n
+  all_goals grind
+
 end Nat
