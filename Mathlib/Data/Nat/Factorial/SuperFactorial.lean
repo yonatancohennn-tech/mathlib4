@@ -86,4 +86,11 @@ theorem superFactorial_four_mul (n : ℕ) :
 
 end SuperFactorial
 
+theorem _root_.Nat.superFactorial_pos (n : ℕ) : 0 < superFactorial n := by
+  induction n with
+  | zero => simp [superFactorial]
+  | succ n ih =>
+    simp_all [superFactorial, Nat.mul_pos, Nat.factorial_pos]
+    <;> omega
+
 end Nat
