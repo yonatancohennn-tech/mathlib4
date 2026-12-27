@@ -130,4 +130,10 @@ theorem two_pow_le_of_mem_bitIndices (ha : a ∈ n.bitIndices) : 2 ^ a ≤ n :=
 theorem notMem_bitIndices_self (n : ℕ) : n ∉ n.bitIndices :=
   fun h ↦ n.lt_two_pow_self.not_ge <| two_pow_le_of_mem_bitIndices h
 
+theorem _root_.Nat.bitIndices_eq_nil_iff {n : ℕ} : bitIndices n = [] ↔ n = 0 := by
+  grind [bitIndices_zero, bitIndices_one, bitIndices_bit_true, bitIndices_bit_false,
+    bitIndices_two_mul_add_one, bitIndices_two_mul, bitIndices_sorted, bitIndices_nodup,
+    bitIndices_two_pow_mul, bitIndices_two_pow, sum_map_two_pow_bitIndices, mem_bitIndices,
+    bitIndices_sum_map_two_pow, two_pow_le_of_mem_bitIndices]
+
 end Nat
