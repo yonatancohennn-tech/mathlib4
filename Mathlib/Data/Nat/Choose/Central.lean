@@ -158,4 +158,15 @@ theorem succ_dvd_centralBinom (n : ℕ) : n + 1 ∣ n.centralBinom := by
   rw [← mul_assoc, ← succ_mul_centralBinom_succ, mul_comm]
   exact mul_dvd_mul_left _ (two_dvd_centralBinom_succ n)
 
+theorem _root_.Nat.two_mul_centralBinom_le (n : ℕ) : 2 * centralBinom n ≤ centralBinom (n + 1) := by
+  have h₁ : 2 * centralBinom n ≤ centralBinom (n + 1) := by
+    cases n with
+    | zero =>
+      simp [centralBinom]
+    | succ n =>
+      simp_all [centralBinom, Nat.choose_succ_succ, Nat.mul_add, Nat.add_mul]
+      all_goals
+        omega
+  exact h₁
+
 end Nat
