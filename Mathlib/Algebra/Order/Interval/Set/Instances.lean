@@ -487,4 +487,17 @@ theorem one_sub_lt_one (x : Ioo (0 : R) 1) : 1 - (x : R) < 1 := by simpa using x
 
 end OrderedAddCommGroup
 
+theorem _root_.Set.Ioo.mul_lt_right {R : Type*} [Semiring R] [PartialOrder R]
+    [IsStrictOrderedRing R]
+    {x y : Ioo (0 : R) 1} : x * y < y := by
+  have hx : 0 < (x : R) := x.2.1
+  have hy : (x : R) < 1 := x.2.2
+  have hy' : 0 < (y : R) := y.2.1
+  have hy'' : (y : R) < 1 := y.2.2
+  have hxy : (x : R) * y < y := by
+    have hxy : (x : R) * y < y := by
+      exact mul_lt_of_lt_one_left hy' hy
+    exact hxy
+  exact hxy
+
 end Set.Ioo
