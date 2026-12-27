@@ -151,4 +151,9 @@ theorem sum_card_slice : ∑ r ∈ Iic (Fintype.card α), #(𝒜 # r) = #𝒜 :=
 
 end Slice
 
+theorem _root_.Finset.slice_union {α : Type*} [DecidableEq α] (𝒜 ℬ : Finset (Finset α)) (r : ℕ) :
+    (𝒜 ∪ ℬ).slice r = 𝒜.slice r ∪ ℬ.slice r := by
+  unfold slice
+  aesop
+
 end Finset
