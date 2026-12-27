@@ -275,4 +275,14 @@ theorem bell_eq_sum_partition (n : ℕ) : n.bell = ∑ p : n.Partition, p.parts.
     rw [bell_eq_sum_erase p]
     exact p.parts.toFinset.sum_coe_sort (fun a ↦ choose n (a - 1) * (p.parts.erase a).bell)
 
+theorem _root_.Nat.bell_pos (n : ℕ) : 0 < Nat.bell n := by
+  induction n with
+  | zero => simp [Nat.bell]
+  | succ n ih =>
+    cases n with
+    | zero => simp [Nat.bell]
+    | succ n =>
+      simp_all [Nat.bell, Nat.factorial_succ, Nat.mul_succ, Nat.mul_zero]
+      <;> nlinarith
+
 end Nat
